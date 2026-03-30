@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: account-service
+  config:
+    import: "optional:configserver:http://localhost:8888"
+
+# All other configurations are now in config-repo/account-service.yml

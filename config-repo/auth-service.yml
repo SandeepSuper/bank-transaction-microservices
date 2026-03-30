@@ -1,0 +1,38 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:mysql://host.docker.internal:3306/corebanking
+    username: root
+    password: Sandeep@1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  redis:
+    host: host.docker.internal
+    port: 6379
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, bus-refresh, prometheus
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+  cloud:
+    bus:
+      enabled: true
+    kafka:
+      bootstrap-servers: localhost:9092

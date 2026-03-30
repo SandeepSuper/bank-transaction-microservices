@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: 'spring-boot-actuator'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets:
+          - 'auth-service:8090'
+          - 'account-service:8091'
+          - 'transactionservice:8095'
+          - 'api-gateway:8083'
+          - 'config-service:8888'
+          - 'eureka-server:8761'
